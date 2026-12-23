@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jogetin Dulu Ga Si • by acad</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 50%, #d1d5db 100%);
+      color: #1f2937;
+      font-family: 'Outfit', sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Menu Awal: "coba buka" */
+    .intro-screen {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #ffffff 0%, #e5e7eb 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 24px;
+      z-index: 1000;
+      transition: opacity 0.6s ease, transform 0.6s ease, visibility 0.6s;
+    }
+
+    .intro-screen.hide {
+      opacity: 0;
+      transform: scale(1.06);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .intro-card {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #d1d5db;
+      border-radius: 28px;
+      padding: 36px 28px;
+      max-width: 340px;
+      width: 100%;
+      box-shadow: 0 20px 45px rgba(31, 41, 55, 0.1);
+    }
+
+    .intro-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 10px;
+      text-transform: lowercase;
+    }
+
+    .intro-desc {
+      font-size: 14px;
+      color: #6b7280;
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+
+    .btn-open {
+      background: #1f2937;
+      color: #ffffff;
+      border: none;
+      padding: 13px 28px;
+      border-radius: 999px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(31, 41, 55, 0.22);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-open:hover {
+      background: #111827;
+      transform: translateY(-2px);
+    }
+
+    /* Container Utama */
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 400px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .container.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid #d1d5db;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #4b5563;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4b5563;
+      animation: blink 1s infinite alternate;
+    }
+
+    @keyframes blink {
+      from { opacity: 0.35; }
+      to { opacity: 1; }
+    }
+
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(28px, 8vw, 36px);
+      font-weight: 800;
+      text-transform: lowercase;
+      line-height: 1.1;
+      margin-bottom: 8px;
+      color: #111827;
+    }
+
+    /* Teks pemancing penasaran */
+    .teaser-text {
+      font-size: 13px;
+      color: #4b5563;
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px dashed #9ca3af;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    /* Frame Video */
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      border-radius: 26px;
+      padding: 8px;
+      background: #ffffff;
+      border: 1px solid #d1d5db;
+      box-shadow: 0 20px 45px rgba(17, 24, 39, 0.12);
+    }
+
+    .video-inner {
+      position: relative;
+      width: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #e5e7eb;
+      aspect-ratio: 9 / 16;
+      max-height: 56vh;
+    }
+
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Progress Bar & Waktu Video */
+    .progress-section {
+      padding: 12px 6px 4px;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 6px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 6px;
+    }
+
+    .progress-bar-fill {
+      width: 0%;
+      height: 100%;
+      background: #1f2937;
+      border-radius: 999px;
+      transition: width 0.15s linear;
+    }
+
+    .time-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: #6b7280;
+      font-weight: 500;
+    }
+
+    .hint-end {
+      font-size: 11px;
+      color: #374151;
+      font-weight: 600;
+    }
+
+    /* Overlay Stiker & Ucapan saat Video Selesai */
+    .end-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(243, 244, 246, 0.94);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    .end-overlay.show {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .sticker-wrap {
+      background: #ffffff;
+      padding: 10px;
+      border-radius: 24px;
+      box-shadow: 0 14px 30px rgba(17, 24, 39, 0.18), 0 0 0 4px #ffffff;
+      transform: scale(0.5) rotate(-6deg);
+      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+      max-width: 210px;
+      width: 100%;
+      margin-bottom: 18px;
+    }
+
+    .end-overlay.show .sticker-wrap {
+      transform: scale(1) rotate(-3deg);
+    }
+
+    .sticker-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 16px;
+      object-fit: cover;
+      filter: grayscale(100%) contrast(1.08);
+    }
+
+    .thanks-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: #111827;
+      margin-bottom: 6px;
+    }
+
+    .thanks-sub {
+      font-size: 13px;
+      color: #4b5563;
+      margin-bottom: 16px;
+    }
+
+    /* Kontrol Tombol */
+    .controls {
+      margin-top: 16px;
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 11px 22px;
+      border-radius: 999px;
+      border: 1px solid #d1d5db;
+      background: #ffffff;
+      color: #1f2937;
+      font-family: 'Outfit', sans-serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover {
+      background: #f9fafb;
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: #1f2937;
+      color: #ffffff;
+      border-color: #1f2937;
+    }
+
+    .btn-primary:hover {
+      background: #111827;
+    }
+
+    /* Footer: by acad */
+    footer {
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid #d1d5db;
+      width: 100%;
+      font-size: 13.5px;
+      color: #6b7280;
+      letter-spacing: 1.2px;
+    }
+
+    footer span {
+      color: #111827;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Menu Awal: "coba buka" -->
+  <div class="intro-screen" id="introScreen">
+    <div class="intro-card">
+      <div class="intro-title">coba buka</div>
+      <p class="intro-desc">Tonton sampai detik terakhir ya, ada sesuatu di akhir videonya.</p>
+      <button class="btn-open" onclick="openVideo()">▶ Buka Video</button>
+    </div>
+  </div>
+
+  <!-- Tampilan Utama -->
+  <main class="container" id="mainContainer">
+    <div class="tag">
+      <span class="dot"></span>
+      Now Playing
+    </div>
+
+    <h1>jogetin dulu ga si</h1>
+    <div class="teaser-text">Jangan di-skip, tonton sampai habis! 👀</div>
+
+    <div class="video-wrapper">
+      <div class="video-inner">
+        <video id="danceVideo" src="VID-20260926-WA0095.mp4" playsinline></video>
+
+        <!-- Tampilan Stiker & Ucapan Saat Video Selesai -->
+        <div class="end-overlay" id="endOverlay">
+          <div class="sticker-wrap">
+            <img src="IMG-20261219-WA0018.jpg" alt="Stiker Acad dan Maurin" />
+          </div>
+          <div class="thanks-title">Terima kasih sudah menonton</div>
+          <div class="thanks-sub">by acad</div>
+          <button class="btn btn-primary" onclick="replayVideo()">↻ Putar Ulang</button>
+        </div>
+      </div>
+
+      <!-- Bar Durasi & Waktu Video -->
+      <div class="progress-section">
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progressFill"></div>
+        </div>
+        <div class="time-row">
+          <span id="currentTime">0:00</span>
+          <span class="hint-end" id="hintEnd">Sampai akhir ada kejutan...</span>
+          <span id="totalDuration">0:00</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="btn btn-primary" id="soundBtn" onclick="toggleSound()">🔇 Matikan Suara</button>
+      <button class="btn" id="playBtn" onclick="togglePlay()">⏸️ Pause</button>
+    </div>
+
+    <footer>
+      by <span>acad</span>
+    </footer>
+  </main>
+
+  <script>
+    const video = document.getElementById('danceVideo');
+    const soundBtn = document.getElementById('soundBtn');
+    const playBtn = document.getElementById('playBtn');
+    const introScreen = document.getElementById('introScreen');
+    const mainContainer = document.getElementById('mainContainer');
+    const endOverlay = document.getElementById('endOverlay');
+    const progressFill = document.getElementById('progressFill');
+    const currentTimeEl = document.getElementById('currentTime');
+    const totalDurationEl = document.getElementById('totalDuration');
+    const hintEnd = document.getElementById('hintEnd');
+
+    function formatTime(seconds) {
+      if (isNaN(seconds)) return '0:00';
+      const mins = Math.floor(seconds / 60);
+      const secs = Math.floor(seconds % 60);
+      return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+    }
+
+    // Tampilkan total durasi saat metadata video terbaca
+    video.addEventListener('loadedmetadata', () => {
+      totalDurationEl.innerText = formatTime(video.duration);
+    });
+
+    // Update progress bar & waktu berjalan
+    video.addEventListener('timeupdate', () => {
+      if (!video.duration) return;
+      const percent = (video.currentTime / video.duration) * 100;
+      progressFill.style.width = `${percent}%`;
+      currentTimeEl.innerText = formatTime(video.currentTime);
+
+      const sisa = video.duration - video.currentTime;
+      if (sisa <= 3 && sisa > 0) {
+        hintEnd.innerText = 'Sebentar lagi muncul...';
+      } else if (sisa > 3) {
+        hintEnd.innerText = 'Sampai akhir ada kejutan...';
+      }
+    });
+
+    function openVideo() {
+      introScreen.classList.add('hide');
+      mainContainer.classList.add('show');
+      video.muted = false;
+      video.play().catch(() => {
+        video.muted = true;
+        soundBtn.innerText = '🔊 Nyalakan Suara';
+        video.play();
+      });
+    }
+
+    // Saat video selesai, tampilkan stiker & ucapan terima kasih
+    video.addEventListener('ended', () => {
+      progressFill.style.width = '100%';
+      hintEnd.innerText = 'Selesai!';
+      endOverlay.classList.add('show');
+      playBtn.innerText = '▶️ Play';
+    });
+
+    function replayVideo() {
+      endOverlay.classList.remove('show');
+      progressFill.style.width = '0%';
+      hintEnd.innerText = 'Sampai akhir ada kejutan...';
+      video.currentTime = 0;
+      video.play();
+      playBtn.innerText = '⏸️ Pause';
+    }
+
+    function toggleSound() {
+      video.muted = !video.muted;
+      soundBtn.innerText = video.muted ? '🔊 Nyalakan Suara' : '🔇 Matikan Suara';
+      if (!video.muted && video.paused && !endOverlay.classList.contains('show')) {
+        video.play();
+        playBtn.innerText = '⏸️ Pause';
+      }
+    }
+
+    function togglePlay() {
+      if (endOverlay.classList.contains('show')) {
+        replayVideo();
+        return;
+      }
+      if (video.paused) {
+        video.play();
+        playBtn.innerText = '⏸️ Pause';
+      } else {
+        video.pause();
+        playBtn.innerText = '▶️ Play';
+      }
+    }
+  </script>
+</body>
+</html>
